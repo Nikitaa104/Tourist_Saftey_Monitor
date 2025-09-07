@@ -1,0 +1,21 @@
+
+<%- include('../partials/boilerplate', { title: 'All Reports' }) %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">All Submitted Reports</h2>
+
+  <% if (reports && reports.length > 0) { %>
+  <% reports.forEach(report => { %>
+    <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-primary">📍 <%= report.location || "No location" %></h5>
+        <p class="card-text"><%= report.description || "No description" %></p>
+        <small class="text-muted d-block mb-3">
+          Submitted on <%= report.createdAt ? report.createdAt.toDateString() : "Unknown date" %>
+        </small>
+      </div>
+    </div>
+  <% }) %>
+<% } else { %>
+  <div class="alert alert-info text-center">No reports yet. Be the first to submit one!</div>
+<% } %>

@@ -1,0 +1,21 @@
+
+<%- include('../partials/boilerplate', { title: 'Login' }) %>
+
+<div class="container mt-5">
+  <h2>Login</h2>
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+  <form action="/login" method="POST">
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+</div>
+

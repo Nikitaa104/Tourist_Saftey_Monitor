@@ -1,0 +1,33 @@
+<%- include('../boilerplate') %>
+
+<div class="text-center my-4">
+  <button id="sosBtn" class="btn btn-danger btn-lg">
+    <i class="bi bi-exclamation-triangle-fill"></i> SOS
+  </button>
+  <p id="sosStatus" class="mt-2">Status: idle</p>
+</div>
+
+<script>
+  const sosBtn = document.getElementById('sosBtn');
+  const sosStatus = document.getElementById('sosStatus');
+
+  sosBtn.addEventListener('click', async () => {
+    sosStatus.textContent = 'Status: sending...';
+    try {
+      const resp = await fetch('/api/sos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          userId: 'demo-user', 
+          coords: { lat: 26.9124, lng: 75.7873 }, 
+          message: 'SOS! Need help' 
+        })
+      });
+      const data = await resp.json();
+      sosStatus.textContent = 'Status: sent — ' + data.detail;
+    } catch (err) {
+      sosStatus.textContent = 'Status: error';
+      console.error(err);
+    }
+  });
+</script>

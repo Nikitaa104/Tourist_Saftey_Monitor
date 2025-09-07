@@ -1,0 +1,32 @@
+
+<%- include('../partials/boilerplate', { title: 'Dashboard' }) %>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Real-time Safety Dashboard</h2>
+  <div id="map" style="height: 500px;"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/dashboard.js"></script>
+
+<script>
+  // Initialize map
+  window.map = L.map('map').setView([28.6139, 77.2090], 13); // Delhi as example
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: 'Map data © OpenStreetMap contributors'
+  }).addTo(window.map);
+
+  // Plot existing alerts from server
+  // const existingReports = <%= JSON.stringify(reports || []) %>;
+  existingReports.forEach(r => {
+    if (r.location) {
+      const coords = r.location.split(',').map(Number); // expecting "lat,lng"
+      L.marker(coords).addTo(window.map)
+        .bindPopup(`<b>Alert:</b> ${r.description}<br><small>${new Date(r.createdAt).toLocaleString()}</small>`);
+    }
+  });
+</script>
+
+
+
